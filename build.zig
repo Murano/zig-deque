@@ -5,6 +5,11 @@ pub fn build(b: *std.Build) void {
 
     const optimize = b.standardOptimizeOption(.{});
 
+    _ = b.addModule("zig-deque", .{
+        .root_source_file = b.path("src/deque.zig"),
+        .imports = &.{},
+    });
+
     const lib = b.addLibrary(.{
         .name = "zig-deque",
         .root_module = b.createModule(.{
