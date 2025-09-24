@@ -10,19 +10,25 @@ pub fn build(b: *std.Build) void {
         .imports = &.{},
     });
 
-    const lib = b.addStaticLibrary(.{
+    const lib = b.addLibrary(.{
         .name = "zig-deque",
-        .root_source_file = b.path("src/deque.zig"),
-        .target = target,
-        .optimize = optimize,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/deque.zig"),
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,
+            .strip = true,
+        }),
     });
 
     b.installArtifact(lib);
 
     const main_tests = b.addTest(.{
-        .root_source_file = b.path("src/deque.zig"),
-        .target = target,
-        .optimize = optimize,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/deque.zig"),
+            .target = target,
+            .optimize = optimize,
+        }),
     });
 
     const run_main_tests = b.addRunArtifact(main_tests);

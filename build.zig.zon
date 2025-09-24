@@ -1,6 +1,12 @@
 .{
     .name = .zigdeque,
+    .minimum_zig_version = "0.15.1",
+    .fingerprint = 0x984a85a495e2e7b,
     .version = "0.1.0",
     .dependencies = .{},
-    .paths = .{""},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
 }
